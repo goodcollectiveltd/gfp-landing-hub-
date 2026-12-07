@@ -26,7 +26,7 @@ function goToProduct(placement: string) {
   track("CTAClick", { placement, content_ids: ["5-strain-probiotic"], content_type: "product" });
   // Meta STANDARD funnel event, so the pixel records checkout intent from this landing page.
   // The Purchase itself fires on the Shopify thank-you page (off this domain); withAttribution
-  // below forwards the click ids + _fbp/_fbc so Meta and WeTracked attribute that sale back here.
+  // below forwards the click ids (fbclid) + UTMs so Meta (via the store's own pixel) and WeTracked attribute that sale back here.
   track("InitiateCheckout", { placement, content_ids: ["5-strain-probiotic"], content_type: "product", content_name: "5 Strain Probiotic+", num_items: 1 });
   window.location.href = withAttribution(PRODUCT_URL);
 }
