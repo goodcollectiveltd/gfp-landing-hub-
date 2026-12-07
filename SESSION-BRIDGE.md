@@ -35,9 +35,9 @@ Covers the **current state** of the live `/p/8-reasons` advertorial (the "bones"
   (drag/tap before-after slider), `Accordion` (FAQ), `withBold(text, phrase)` (bolds one key phrase in a body),
   `goToProduct(placement)` (fires CTAClick + `withAttribution` → Shopify), the reason renderer (`REASONS[]`
   with `img`/`slider`/`imgCaption`/`bold`/`proof`/`seal` fields), the sticky-reveal `IntersectionObserver`.
-- **Tracking:** `src/lib/tracking.ts` — Meta pixel **3813384208943708** (same as store/quiz), fires PageView +
-  ViewContent + custom CTAClick; `withAttribution()` appends fbclid/_fbp/_fbc/UTM to the Shopify CTA URL.
-  **Pixel only fires in the PROD build** (not dev). Reuse this file as-is on the new page.
+- **Tracking:** `src/lib/tracking.ts`. No Meta pixel off Shopify (hard line 6). Landers and the quiz use PostHog only; fbclid and UTMs are forwarded on the store URL so the store's own Shopify pixel records the funnel.
+  `track()` sends ViewContent and CTAClick to PostHog only; `withAttribution()` appends fbclid/UTM/Intelligems
+  params to the Shopify CTA URL. PostHog only loads in the PROD build (not dev). Reuse this file as-is.
 
 ## Key decisions this session (don't re-litigate)
 - **Comparison table REMOVED.** Rationale (Nick T awareness+sophistication analysis): Sue is
@@ -111,7 +111,7 @@ which symptom the paired ad leads on (congruence).
 - **Dev/preview:** `cd GFP-Landing-Hub && npm run dev -- --port 8091` (8080/8091 often held → Vite falls back).
   For screenshots use a **PROD build**: `npm run build` then `npm run preview -- --port 8090`, and drive it with
   **Playwright run FROM `company-context/ad-factory`** (node fails to resolve `playwright` if run elsewhere).
-  The pixel only fires in PROD.
+  PostHog only loads in PROD.
 - **Netlify** auto-deploys from `origin/main` (project **gfp-landing-hub**). Deploys take ~1-2 min; a 200 alone
   is not proof (SPA fallback returns 200 for any path) — **poll for the new content** before claiming it's live.
 - **Image pipeline:** `company-context/ad-factory` — gpt-image-2 via `/images/edits` (see `scene.mjs`; write a

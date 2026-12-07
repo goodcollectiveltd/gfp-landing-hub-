@@ -173,11 +173,11 @@ Build and **prove it at 390px** before it is done. Never ask Will to check manua
 ## 9. Tracking checklist (inherited from `src/lib/tracking.ts`)
 
 Every page gets all of this for free by using the shared helpers. Confirm it fires:
-- **Meta Pixel** `3813384208943708` - PageView on load, `ViewContent` on mount, `CTAClick` per placement. PROD-only.
+- **No Meta pixel.** No Meta pixel off Shopify (hard line 6). Landers and the quiz use PostHog only; fbclid and UTMs are forwarded on the store URL so the store's own Shopify pixel records the funnel. Never load pixel 3813384208943708 or send Meta events (browser or CAPI) from a page. `track()` sends to PostHog (and GA4 if set) only.
 - **PostHog** (project `phc_rKDMS99...`) - autocapture, `$pageview`, heatmaps, session replay, web vitals, scroll depth. PROD-only, loaded async off the critical path.
 - **Intelligems tag** in `index.html` (`cdn.intelligems.io/esm/b7dd0f2b35f8/bundle.js`) - required so a redirect-test arm on this subdomain is counted. Register the subdomain in Intelligems too.
-- **Attribution passthrough** via `withAttribution()` on every CTA: forwards `utm_*`, `fbclid`, `_fbp`/`_fbc`, Intelligems `igTg`/`igId`, and the PostHog `ph_did` to the Shopify URL so the eventual purchase stitches back.
-- **Note:** actual purchases are NOT in PostHog (checkout is a different domain). Sales conversion lives in Intelligems / Meta Ads Manager / Shopify. Don't report on-page CTR as "conversion".
+- **Attribution passthrough** via `withAttribution()` on every CTA: forwards `utm_*`, `fbclid` (plus gclid/ttclid), Intelligems `igTg`/`igId`, and the PostHog `ph_did` to the Shopify URL so the eventual purchase stitches back.
+- **Note:** actual purchases are NOT in PostHog (checkout is a different domain). Sales conversion lives in Intelligems / Meta Ads Manager (via the store's own pixel) / Shopify. Don't report on-page CTR as "conversion".
 
 ---
 

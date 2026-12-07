@@ -34,9 +34,9 @@ reviewable steps over large opaque changes.
 - **Output fidelity:** **template + light visual editor.** The LLM fills fixed,
   on-brand React **section components**; the owner can tweak individual copy lines in a
   simple editor but NOT do freeform structural editing. Do **not** generate raw freeform HTML.
-- **Tracking:** **Meta-first.** Meta Pixel on the landing page + pass `fbclid`/`fbp`
-  through to the Shopify CTA so conversions attribute correctly. Generic UTM passthrough
-  so Google Ads (secondary, not the focus) works too. Google pixel is not a priority.
+- **Tracking:** No Meta pixel off Shopify (hard line 6). Landers and the quiz use PostHog only; fbclid and UTMs are forwarded on the store URL so the store's own Shopify pixel records the funnel. Never load
+  pixel 3813384208943708 or send Meta events (browser or CAPI) from a landing page. Generic UTM
+  passthrough also covers Google Ads (secondary, not the focus).
 
 ## Architecture
 
@@ -49,7 +49,7 @@ generation quality; a cheaper model like `claude-haiku-4-5` is fine for scraping
 Two surfaces, one backend:
 1. **Generator (admin console)** — upload ad creative, paste competitor URL, pick a brand
    kit, generate, preview, lightly edit, publish.
-2. **Public renderer** — fast pages at `lp.<brand>.com/<slug>` with pixel + click-ID passthrough.
+2. **Public renderer** — fast pages at `lp.<brand>.com/<slug>` with PostHog + click-ID passthrough (no Meta pixel).
 
 ### Generation pipeline (edge functions to build)
 | Function | Responsibility |
@@ -85,7 +85,7 @@ Dev server on port 8080 (`npm run dev`). Edge functions: Supabase (Deno) — dep
 5. Build `generate-page` against a sample brand kit + manual inputs; get one page generated end-to-end.
 6. Add `analyze-ad` (vision) and `scrape-competitor`; chain them into generation.
 7. Add the light visual editor (inline copy edits → save section JSON).
-8. Add Meta Pixel + Shopify buy box + click-ID passthrough on the public renderer.
+8. Add PostHog + Shopify buy box + click-ID passthrough on the public renderer (no Meta pixel, hard line 6).
 9. Subdomain hosting / deploy.
 
 ## Conventions

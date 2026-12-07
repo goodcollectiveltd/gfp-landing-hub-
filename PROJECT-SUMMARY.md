@@ -141,7 +141,7 @@ So it mirrors *layout + persuasion structure* while guaranteeing *original words
   object-cover images, bigger logo
 
 **Not yet built:** a light visual editor (tweak/reorder/delete blocks, swap images
-before publishing); Meta Pixel + fbclid/UTM passthrough; subdomain deploy.
+before publishing); fbclid/UTM passthrough (no Meta pixel off Shopify, hard line 6); subdomain deploy.
 
 ---
 
