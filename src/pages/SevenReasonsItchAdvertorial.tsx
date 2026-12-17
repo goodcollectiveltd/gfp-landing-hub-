@@ -139,12 +139,12 @@ function HQ({ text, who }: { text: string; who: string }) {
 
 function Pills({ items, filled }: { items: string[]; filled?: boolean }) {
   return (
-    <div className="flex flex-wrap" style={{ gap: filled ? 10 : 8, marginTop: filled ? 16 : 10 }}>
+    <div className="flex flex-wrap" style={{ gap: filled ? 10 : 7, marginTop: filled ? 16 : 10 }}>
       {items.map((t) => (
         <span key={t} className="inline-flex items-center whitespace-nowrap"
           style={filled
             ? { background: NAVY, color: "#fff", borderRadius: 30, height: 44, padding: "0 17px", fontFamily: B, fontWeight: 600, fontSize: 16, boxShadow: "0 3px 8px rgba(40,44,95,.18)" }
-            : { background: "#fff", color: NAVY, border: `1px solid ${HAIR}`, borderRadius: 12, height: 40, padding: "0 13px", fontFamily: B, fontWeight: 600, fontSize: 16 }}>
+            : { background: "#fff", color: NAVY, border: `1px solid ${HAIR}`, borderRadius: 8, height: 36, padding: "0 10px", fontFamily: B, fontWeight: 600, fontSize: 13 }}>
           ✓&nbsp;{t}
         </span>
       ))}
@@ -155,7 +155,7 @@ function Pills({ items, filled }: { items: string[]; filled?: boolean }) {
 /* ---------- buy box (S09 gallery to S10 accordions) ---------- */
 
 const GALLERY = [
-  ["g1.jpg", "A tub of 5 Strain Probiotic+"],
+  ["g0.jpg", "5 Strain Probiotic+: up to 44% off, 5 strains, 5 billion good bacteria, 90-day money-back guarantee"],
   ["g2.jpg", "A tub of 5 Strain Probiotic+ with capsules"],
   ["g3.jpg", "Sprinkling 5 Strain Probiotic+ over a bowl of dog food"],
   ["g4.jpg", "A customer's spaniel with a tub of 5 Strain Probiotic+"],
@@ -552,7 +552,7 @@ export default function SevenReasonsItchAdvertorial() {
           7 Reasons Itchy Dogs Are Switching to{" "}<span className="whitespace-nowrap">5 Strain Probiotic+</span>
         </h1>
         <p style={{ marginTop: 14, fontFamily: B, fontSize: 17, lineHeight: "26px", color: INK }}>
-          One capsule a day over dinner <Bd>to calm the paw licking, scratching and gunky ears.</Bd> Our vet, Dr Kishan Vara, helped us make it, and over 20,000 UK owners use it.
+          This little capsule <Bd>has calmed the paw licking, scratching and ear gunk</Bd> for over 20,000 UK owners' dogs so far.
         </p>
         <div id="top-cta" style={{ marginTop: 20 }}><Btn label="Save up to 44% + Free Delivery" where="hero-cta" h={56} size={15} /></div>
         <p className="flex items-center justify-center gap-2.5" style={{ marginTop: 12 }}>
@@ -598,7 +598,7 @@ export default function SevenReasonsItchAdvertorial() {
       <Reason img="r4-sprinkle.jpg" alt="5 Strain Probiotic+ being sprinkled over a bowl of dog food" aspect={1.33}>
         <RH>4. It Suits Sensitive Dogs, Even the Fussy Ones</RH>
         <HQ who="Lisa F." text="Our Basset Hound suffered awful allergies & had been put on apoquel by the vets which didn't suit him… now after a few months he is a different dog. No itching, red patches or behavioural reactions." />
-        <P>It's made for the dogs who react to everything.</P>
+        <P>It's made for the dogs who react to everything, big or small, young or old.</P>
         <P>5 strains, 5 billion bacteria, inulin to feed them and natural enzymes.</P>
         <Em>That's the lot.</Em>
         <Pills items={["No chicken", "No grains", "No starch", "No glycerine", "Meat-free flavour", "Vegan capsule"]} />
