@@ -158,7 +158,6 @@ function Pills({ items, filled }: { items: string[]; filled?: boolean }) {
 const CDN = "https://cdn.shopify.com/s/files/1/0864/5050/4024/files/";
 const GALLERY = [
   ["gfp-5-strain-probiotic-plus-studio.jpg?v=1792367763", "5 Strain Probiotic+ tub, 90 sprinkle capsules"],
-  ["GFP-carousel-01-hook_1aaa0b55-d1cf-4dc7-b276-f119d041d258.jpg?v=1791635693", "5 Strain Probiotic+ for dogs: less scratching, less paw licking, cleaner ears"],
   ["GFP-carousel-02-formulated-to-outperform-v4.jpg?v=1791820464", "5 Strain Probiotic+ vs most probiotics"],
   ["GFP-carousel-03-murphy-before-after.jpg?v=1791635532", "Murphy the chocolate Labrador's ear before and after"],
   ["GFP-carousel-04-itch-starts-inside_ccdb10c2-d8af-44de-b097-cc0209b79430.jpg?v=1791634409", "How it works: the itch starts in the gut"],
@@ -213,7 +212,7 @@ const BOX_REVIEWS = [
   { who: "Lauren M.", text: "We spent so much money and time at the vets on several different types of antibiotics, creams, washes… By the 6 week mark, her infection had completely disappeared." },
 ];
 const ACCORDION: [string, string, string][] = [
-  ["🌿", "Ingredients", "5 strains and 5 billion CFU per capsule: Lactobacillus and Bifidobacterium strains, with inulin (chicory root) to feed them and natural digestive enzymes. Vegan capsule, meat-free flavour, no grains, starch or glycerine. Made in the UK, in a factory that makes supplements for people."],
+  ["🌿", "Ingredients", "5 strains and 5 billion CFU per capsule: Lactobacillus and Bifidobacterium strains, with inulin (chicory root) to feed them and natural digestive enzymes. Meat-free flavour, no grains, starch or glycerine. Made in the UK, in a factory that makes supplements for people."],
   ["🛡️", "Our 90-Day Promise", "Your first order comes with a 90-day money-back guarantee. If you don't see a difference, email support@goodforpets.co and we'll refund it. Later orders get free 30-day returns on unopened tubs."],
   ["📦", "Delivery Info", "We deliver across the UK, Northern Ireland included, by Royal Mail Tracked 48, usually in 2 to 3 working days. Subscriptions ship free; one-off orders are £3.25."],
 ];
@@ -239,12 +238,12 @@ function Offer() {
   const sel = (on: boolean) => ({ background: on ? PINK : "#fff", border: `2px solid ${on ? RED : "#E6E7EF"}` });
 
   return (
-    <section id="offer" className="scroll-mt-16" style={{ padding: "40px 20px 0" }}>
+    <section id="offer" className="scroll-mt-16" style={{ padding: "44px 24px" }}>
       <Gallery />
 
-      <div className="flex flex-wrap justify-center" style={{ gap: 8, marginTop: 20 }}>
-        {["🇬🇧 Made in the UK", "🩺 Made with a vet", "🛡️ 90-day guarantee"].map((t) => (
-          <span key={t} className="inline-flex items-center whitespace-nowrap" style={{ background: TINT, border: `1px solid ${HAIR}`, borderRadius: 20, height: 36, padding: "0 13px", fontFamily: B, fontWeight: 600, fontSize: 15, color: NAVY }}>{t}</span>
+      <div className="grid grid-cols-3" style={{ gap: 6, marginTop: 16 }}>
+        {["Made in the UK", "Made with a vet", "90-day guarantee"].map((t) => (
+          <span key={t} className="flex items-center justify-center whitespace-nowrap" style={{ background: TINT, border: `1px solid ${HAIR}`, borderRadius: 20, height: 34, padding: "0 4px", fontFamily: B, fontWeight: 600, fontSize: 11.5, color: NAVY }}>{t}</span>
         ))}
       </div>
 
@@ -277,7 +276,7 @@ function Offer() {
         ))}
       </ul>
       <div className="flex flex-wrap" style={{ gap: 6, marginTop: 12 }}>
-        {["No chicken", "No grains", "No starch", "No glycerine", "Vegan capsule", "Made in the UK"].map((t) => (
+        {["No chicken", "No grains", "No starch", "No glycerine", "51% of profits to rescue", "Made in the UK"].map((t) => (
           <span key={t} className="inline-flex items-center whitespace-nowrap" style={{ background: TINT, border: `1px solid ${HAIR}`, borderRadius: 8, height: 34, padding: "0 9px", fontFamily: B, fontWeight: 600, fontSize: 14, color: NAVY }}>✓ {t}</span>
         ))}
       </div>
@@ -447,7 +446,7 @@ function ReviewBand() {
     <section style={{ background: NAVY, padding: "44px 0" }}>
       <p className="text-center" style={{ fontFamily: H, fontWeight: 800, fontSize: 13, lineHeight: "21px", letterSpacing: ".06em", color: SKY }}>LOVED BY 20,000+ UK DOG OWNERS</p>
       <h2 className="text-center" style={{ fontFamily: H, fontWeight: 700, fontSize: 28, lineHeight: "45px", color: "#fff", marginTop: 2 }}>Real dogs. Real results.</h2>
-      <div ref={ref} className="flex snap-x snap-mandatory overflow-x-auto" style={{ gap: 18, padding: "26px 20px 8px", scrollbarWidth: "none" }}>
+      <div ref={ref} className="flex snap-x snap-mandatory overflow-x-auto" style={{ gap: 18, padding: "26px 24px 8px", scrollPaddingLeft: 24, scrollbarWidth: "none" }}>
         {WALL.map((r) => (
           <figure key={r.who} className="flex shrink-0 snap-start flex-col bg-white" style={{ width: 272, minHeight: 400, borderRadius: 18, padding: "24px 22px", boxShadow: "0 10px 24px rgba(0,0,0,.18)" }}>
             <Stars size={20} />
@@ -609,7 +608,7 @@ export default function SevenReasonsItchAdvertorial() {
         <P>It's made for the dogs who react to everything, big or small, young or old.</P>
         <P>5 strains, 5 billion bacteria, inulin to feed them and natural enzymes.</P>
         <Em>That's the lot.</Em>
-        <Pills items={["No chicken", "No grains", "No starch", "No glycerine", "Meat-free flavour", "Vegan capsule"]} />
+        <Pills items={["No chicken", "No grains", "No starch", "No glycerine", "Meat-free flavour", "51% of profits to rescue"]} />
         <Em>We make it in the UK, in a factory that makes supplements for people.</Em>
         <div style={{ marginTop: 20 }}><Btn label="Try it risk-free" where="reason4-cta" /></div>
         <IconLine icon="van" text="Ships Royal Mail Tracked 48" />
@@ -632,7 +631,7 @@ export default function SevenReasonsItchAdvertorial() {
       </Reason>
 
       {/* S09 reason 7 */}
-      <Reason img="r7-beagle.jpg" alt="A customer's beagle relaxing beside a tub of 5 Strain Probiotic+" aspect={1.33}>
+      <Reason img="r7-beagle.jpg" alt="A customer's beagle relaxing beside a tub of 5 Strain Probiotic+" aspect={0.9}>
         <RH>7. Try It for 90 Days or Get Your Money Back</RH>
         <P>An itchy dog is hard work, and you've been let down before. We're confident 5 Strain Probiotic+ will help yours.</P>
         <Em poppins>So your first order comes with a 90-day money-back guarantee.</Em>
@@ -645,17 +644,17 @@ export default function SevenReasonsItchAdvertorial() {
       <Offer />
 
       {/* S11 reviews band */}
-      <div style={{ marginTop: 36 }}><ReviewBand /></div>
+      <ReviewBand />
 
       {/* S12 FAQ */}
       <Faq />
 
       {/* S13 heading + owner photo strip (their review widget sits here) */}
-      <section style={{ padding: "44px 0 40px" }}>
-        <h2 className="text-center" style={{ fontFamily: H, fontWeight: 800, fontSize: 24, lineHeight: "38px", color: NAVY, padding: "0 20px" }}>What UK owners are sharing</h2>
-        <div className="flex overflow-x-auto" style={{ gap: 10, marginTop: 18, padding: "0 20px", scrollbarWidth: "none" }}>
+      <section style={{ padding: "44px 0" }}>
+        <h2 className="text-center" style={{ fontFamily: H, fontWeight: 800, fontSize: 24, lineHeight: "38px", color: NAVY, padding: "0 24px" }}>What UK owners are sharing</h2>
+        <div className="flex overflow-x-auto" style={{ gap: 10, marginTop: 18, padding: "0 24px", scrollbarWidth: "none" }}>
           {[["g4.jpg", "spaniel"], ["g6.jpg", "terrier"], ["r7-beagle.jpg", "beagle"], ["g5.jpg", "cockapoo"]].map(([src, dog]) => (
-            <img key={src} src={`${IMG}/${src}`} alt={`A customer's ${dog} with a tub of 5 Strain Probiotic+`} loading="lazy" className="shrink-0 object-cover" style={{ width: 150, height: 150, borderRadius: 12 }} />
+            <img key={src} src={`${IMG}/${src}`} alt={`A customer's ${dog} with a tub of 5 Strain Probiotic+`} loading="lazy" className="shrink-0 object-cover" style={{ width: src === "r7-beagle.jpg" ? 135 : 150, height: 150, borderRadius: 12 }} />
           ))}
         </div>
       </section>
@@ -683,7 +682,7 @@ export default function SevenReasonsItchAdvertorial() {
       {/* sticky bottom bar: button + trust strip, as the source */}
       <div className="fixed inset-x-0 bottom-0 z-50 mx-auto max-w-[480px] bg-white transition-transform duration-300"
         style={{ transform: showSticky ? "translateY(0)" : "translateY(110%)", boxShadow: "0 -6px 18px rgba(40,44,95,.12)" }}>
-        <div style={{ padding: "10px 14px 8px" }}>
+        <div style={{ padding: "10px 24px 8px" }}>
           <a href="#offer" onClick={(e) => { e.preventDefault(); jumpToOffer("sticky"); }} className="flex w-full items-center justify-center text-white"
             style={{ height: 55, background: RED, borderRadius: 12, fontFamily: H, fontWeight: 800, fontSize: 16 }}>
             Save up to 44% + Free Delivery <span aria-hidden className="ml-2">→</span>
