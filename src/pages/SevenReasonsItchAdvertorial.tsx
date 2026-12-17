@@ -132,7 +132,7 @@ function Bd({ children }: { children: React.ReactNode }) {
 function HQ({ text, who }: { text: string; who: string }) {
   return (
     <p style={{ fontFamily: B, fontWeight: 500, fontSize: 18, lineHeight: "35px", color: INK, marginTop: 20 }}>
-      <span style={{ background: PINK, padding: "3px 5px", boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone" }}>“{text}” – {who}</span>
+      <span style={{ background: PINK, padding: "3px 5px", boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone" }}>“{text}” · {who}</span>
     </p>
   );
 }
@@ -196,7 +196,7 @@ const PRICES = { sub: [31.49, 53.54, 75.58], once: [44.99, 76.49, 107.97] };
 const FULL = [44.99, 89.98, 134.97];
 const SIZES = [
   { label: "Up to 25kg", caps: 1 },
-  { label: "26–40kg", caps: 2 },
+  { label: "26 to 40kg", caps: 2 },
   { label: "Over 40kg", caps: 3 },
 ];
 const BOX_REVIEWS = [
@@ -379,7 +379,7 @@ function Offer() {
         style={{ marginTop: 16, minHeight: 84, background: RED, borderRadius: 14, boxShadow: "0 10px 22px rgba(239,56,36,.3)", padding: "10px 16px" }}
       >
         <span className="flex items-center gap-2" style={{ fontFamily: H, fontWeight: 800, fontSize: 21 }}>
-          Continue – {gbp(price)}
+          Continue for {gbp(price)}
           {price < FULL[tubs - 1] && <s style={{ fontSize: 16, fontWeight: 700, opacity: 0.65 }}>{gbp(FULL[tubs - 1])}</s>}
           <span aria-hidden>→</span>
         </span>
