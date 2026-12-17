@@ -154,14 +154,22 @@ function Pills({ items, filled }: { items: string[]; filled?: boolean }) {
 
 /* ---------- buy box (S09 gallery to S10 accordions) ---------- */
 
+// The live Shopify PDP gallery for 5 Strain Probiotic+, in the PDP's order (pulled from the Admin API, 17 Dec 2026).
+const CDN = "https://cdn.shopify.com/s/files/1/0864/5050/4024/files/";
 const GALLERY = [
-  ["g0.jpg", "5 Strain Probiotic+: up to 44% off, 5 strains, 5 billion good bacteria, 90-day money-back guarantee"],
-  ["g2.jpg", "A tub of 5 Strain Probiotic+ with capsules"],
-  ["g3.jpg", "Sprinkling 5 Strain Probiotic+ over a bowl of dog food"],
-  ["g4.jpg", "A customer's spaniel with a tub of 5 Strain Probiotic+"],
-  ["g5.jpg", "A customer's cockapoo in a red jumper with a tub of 5 Strain Probiotic+"],
-  ["g6.jpg", "A customer's terrier with a tub of 5 Strain Probiotic+"],
+  ["gfp-5-strain-probiotic-plus-studio.jpg?v=1792367763", "5 Strain Probiotic+ tub, 90 sprinkle capsules"],
+  ["GFP-carousel-01-hook_1aaa0b55-d1cf-4dc7-b276-f119d041d258.jpg?v=1791635693", "5 Strain Probiotic+ for dogs: less scratching, less paw licking, cleaner ears"],
+  ["GFP-carousel-02-formulated-to-outperform-v4.jpg?v=1791820464", "5 Strain Probiotic+ vs most probiotics"],
+  ["GFP-carousel-03-murphy-before-after.jpg?v=1791635532", "Murphy the chocolate Labrador's ear before and after"],
+  ["GFP-carousel-04-itch-starts-inside_ccdb10c2-d8af-44de-b097-cc0209b79430.jpg?v=1791634409", "How it works: the itch starts in the gut"],
+  ["GFP-carousel-05-vet.jpg?v=1791633497", "Dr Kishan Vara, our vet"],
+  ["GFP-carousel-06-owners_d7eba2ba-4a7b-4adc-9d2d-e393de99b99d.jpg?v=1791635706", "20,000+ UK dog owners"],
+  ["GFP-carousel-07-whats-inside_f440c8c7-04eb-4140-98e9-c94dbfeee02d.jpg?v=1791634654", "What is inside: 5 named strains, 5 billion CFU, inulin and digestive enzymes"],
+  ["GFP-carousel-08-how-to-use_777fd136-d6f0-4f29-8020-a26843011f10.jpg?v=1791646198", "How to use: twist, sprinkle on food, done"],
+  ["GFP-carousel-09-what-to-expect.jpg?v=1791646211", "What to expect week by week"],
+  ["GFP-carousel-10-guarantee_4d618761-cf44-4686-98d8-a00f7881be9c.jpg?v=1791634680", "90-day money-back guarantee, 51% of profits go to dog rescue"],
 ];
+const shot = (f: string, w: number) => `${CDN}${f}&width=${w}`;
 
 function Gallery() {
   const [i, setI] = useState(0);
@@ -176,7 +184,7 @@ function Gallery() {
   return (
     <div>
       <div className="relative overflow-hidden" style={{ width: "100%", aspectRatio: "1", borderRadius: 20, background: TINT, boxShadow: "0 8px 24px rgba(40,44,95,.14)" }}>
-        <img src={`${IMG}/${GALLERY[i][0]}`} alt={GALLERY[i][1]} className="h-full w-full object-cover" />
+        <img src={shot(GALLERY[i][0], 1050)} alt={GALLERY[i][1]} className="h-full w-full object-cover" />
         {arrow(-1)}{arrow(1)}
         <span className="absolute" style={{ right: 10, bottom: 12, background: "rgba(40,44,95,.72)", color: "#fff", borderRadius: 20, padding: "3px 10px", fontFamily: H, fontWeight: 700, fontSize: 12 }}>{i + 1} / {n}</span>
       </div>
@@ -184,7 +192,7 @@ function Gallery() {
         {GALLERY.map(([src, alt], k) => (
           <button key={src} aria-label={`View image ${k + 1}`} onClick={() => setI(k)} className="shrink-0 overflow-hidden"
             style={{ width: 62, height: 62, borderRadius: 12, border: `2px solid ${k === i ? RED : "#E4E5EE"}`, padding: 0 }}>
-            <img src={`${IMG}/${src}`} alt={alt} loading="lazy" className="h-full w-full object-cover" />
+            <img src={shot(src, 186)} alt={alt} loading="lazy" className="h-full w-full object-cover" />
           </button>
         ))}
       </div>
