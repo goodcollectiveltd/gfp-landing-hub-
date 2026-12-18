@@ -19,8 +19,8 @@ const hostStyle = {
 // product videos were downloaded from the live page into /public/lp/5reasons + /public/lp/videos.
 //
 // The live PDP can't be iframed (X-Frame-Options: DENY), so the buy box adds the current product
-// to the live Shopify cart via a cart permalink (variant + 90-day Subscribe & Save plan), like
-// the golden page. Tracking: Meta Pixel + PostHog ViewContent + InitiateCheckout on Add To Cart.
+// to Shopify checkout via /cart/clear then /cart/add (variant + Subscribe & Save plan), like
+// the golden page. Tracking: PostHog only (ViewContent + InitiateCheckout on Add To Cart); never the store's Meta pixel.
 // NOTE: the FAQ answers + Ingredients/Directions tab bodies render on click in Replo and did not
 // machine-extract; those are reconstructed on-brand.
 
@@ -233,8 +233,13 @@ export default function FiveReasonsPawsAdvertorial() {
       const planEl = host.querySelector("[data-gfp-bb-plan-input]") as HTMLInputElement | null;
       const planId = planEl && !planEl.disabled ? planEl.value : "";
       if (!variant) return;
-      const base = `https://goodforpets.co/cart/${variant}:1`;
-      const url = planId ? `${base}?selling_plan=${planId}` : base;
+      // Empty the cart, add exactly this pack (and plan), land on checkout. Not the cart permalink
+      // (/cart/<variant>:1?selling_plan=): it drops the selling plan and charges the full one-time
+      // price (tested 18 Dec 2026). Same route as /p/itch-gut-letter.
+      const add = new URLSearchParams({ id: variant, quantity: "1" });
+      if (planId) add.set("selling_plan", planId);
+      add.set("return_to", "/checkout");
+      const url = `https://goodforpets.co/cart/clear?return_to=${encodeURIComponent(`/cart/add?${add.toString()}`)}`;
       track("CTAClick", { placement: "buybox", content_ids: ["5-strain-probiotic"], content_type: "product" });
       track("InitiateCheckout", { placement: "buybox", content_ids: ["5-strain-probiotic"], content_type: "product", content_name: "5 Strain Probiotic+" });
       window.location.href = withAttribution(url);
