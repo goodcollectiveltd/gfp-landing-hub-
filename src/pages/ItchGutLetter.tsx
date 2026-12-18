@@ -14,7 +14,8 @@ import PetriDish, { type Species } from "@/components/visuals/PetriDish";
 // fonts (Recoleta/Poppins -> Poppins/Inter), colours (their gold/green -> our red, navy; cream -> white).
 // DROPPED (can't copy honestly): survey percentages, "results from week 3", free gift, the 50% + 25%-for-life
 // popup, the review-score bar chart (we have no distribution data). Copy: company-context/landing-copy/
-// itch-gut-letter-2026-12-18.md. Buy box hands the chosen tub count to the PDP via ?variant=; no cart here.
+// itch-gut-letter-2026-12-18.md. Buy box Continue goes straight to Shopify checkout with the chosen tubs and plan
+// (Will, 18 Dec): /cart/clear then /cart/add (variant + Subscribe and Save selling plan) then /checkout.
 // Tracking: PostHog only via tracking.ts. Never the store's Meta pixel (hard line 6).
 
 const RED = "#EF3824";
@@ -25,7 +26,6 @@ const PINK = "#FDECE9";
 const TINT = "#EFF0F6";
 const HAIR = "rgba(40,44,95,.16)";
 const SKY = "#95D8E9";
-const PRODUCT_URL = "https://goodforpets.co/products/5-strain-probiotic";
 const VARIANTS = ["57197308674392", "57197308707160", "57197308739928"]; // 1, 2, 3 tubs
 const IMG = "/lp/itch-gut";
 const H = "'Poppins', system-ui, sans-serif";
@@ -37,9 +37,31 @@ function jumpToOffer(placement: string) {
   document.getElementById("offer")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-function goToProduct(placement: string, tubs: number) {
-  track("CTAClick", { placement, tubs, content_ids: ["5-strain-probiotic"], content_type: "product" });
-  window.location.href = withAttribution(`${PRODUCT_URL}?variant=${VARIANTS[tubs - 1]}`);
+// "Subscribe and Save" selling plans (30% off the first box, then 20%), by delivery days. Read from Shopify
+// Admin 18 Dec 2026. The cart permalink (/cart/<variant>:1) drops selling_plan, so we use /cart/add instead.
+const SUB_PLANS: [number, string][] = [
+  [30, "693194850648"], [45, "693194883416"], [60, "693194916184"], [90, "693194785112"],
+  [120, "693275427160"], [135, "693411512664"], [180, "693275361624"], [270, "693275394392"],
+];
+
+/** Longest plan that is not longer than the supply, so the next box never arrives late. */
+function subPlanFor(days: number): string {
+  let fit = SUB_PLANS[0][1];
+  for (const [d, id] of SUB_PLANS) if (d <= days) fit = id;
+  return fit;
+}
+
+/** Empty the cart, add exactly the chosen pack (and plan), land on checkout. */
+function checkoutUrl(tubs: number, plan: "sub" | "once", days: number): string {
+  const add = new URLSearchParams({ id: VARIANTS[tubs - 1], quantity: "1" });
+  if (plan === "sub") add.set("selling_plan", subPlanFor(days));
+  add.set("return_to", "/checkout");
+  return `https://goodforpets.co/cart/clear?return_to=${encodeURIComponent(`/cart/add?${add.toString()}`)}`;
+}
+
+function goToCheckout(placement: string, tubs: number, plan: "sub" | "once", days: number) {
+  track("CTAClick", { placement, tubs, plan, target: "checkout", content_ids: ["5-strain-probiotic"], content_type: "product" });
+  window.location.href = withAttribution(checkoutUrl(tubs, plan, days));
 }
 
 /* ---------- atoms ---------- */
@@ -271,7 +293,7 @@ function BuyBox() {
         )}
       </div>
 
-      <a href={`${PRODUCT_URL}?variant=${VARIANTS[tubs - 1]}`} onClick={(e) => { e.preventDefault(); goToProduct(`offer-${tubs}-${plan}`, tubs); }}
+      <a href={checkoutUrl(tubs, plan, days(tubs))} onClick={(e) => { e.preventDefault(); goToCheckout(`offer-${tubs}-${plan}`, tubs, plan, days(tubs)); }}
         className="flex w-full items-center justify-center text-white"
         style={{ marginTop: 14, height: 56, background: RED, borderRadius: 30, fontFamily: H, fontWeight: 700, fontSize: 19, boxShadow: "0 6px 16px rgba(239,56,36,.28)" }}>
         CONTINUE · {price < FULL[tubs - 1] && <s style={{ fontWeight: 500, fontSize: 15, opacity: 0.7, margin: "0 6px" }}>{gbp(FULL[tubs - 1])}</s>}{gbp(price)}
