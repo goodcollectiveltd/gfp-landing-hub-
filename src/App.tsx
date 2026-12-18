@@ -16,6 +16,7 @@ import NeverBakedAdvertorial from "./pages/NeverBakedAdvertorial";
 import VsPetlabAdvertorial from "./pages/VsPetlabAdvertorial";
 import FiveReasonsGalleryAdvertorial from "@/pages/FiveReasonsGalleryAdvertorial";
 import SevenReasonsItchAdvertorial from "@/pages/SevenReasonsItchAdvertorial";
+import ItchGutLetter from "@/pages/ItchGutLetter";
 import Showcase from "@/pages/Showcase";
 import Login from "@/pages/Login";
 import NotFound from "@/pages/NotFound";
@@ -78,6 +79,7 @@ export default function App() {
       <Route path="/p/vs-petlab" element={<VsPetlabAdvertorial />} />
       <Route path="/p/5-reasons-gallery" element={<FiveReasonsGalleryAdvertorial />} />
       <Route path="/p/itch-7-reasons" element={<SevenReasonsItchAdvertorial />} />
+      <Route path="/p/itch-gut-letter" element={<ItchGutLetter />} />
       <Route path="/p/:slug" element={<PublicPage />} />
       <Route path="/showcase" element={<Showcase />} />
       <Route path="*" element={<NotFound />} />
