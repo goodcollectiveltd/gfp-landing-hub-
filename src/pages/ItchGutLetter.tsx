@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { initTracking, track, withAttribution } from "@/lib/tracking";
+import PetriDish, { type Species } from "@/components/visuals/PetriDish";
 
 // ITCH GUT LETTER, CLINICAL REBUILD (v1, 18 Dec 2026). Route /p/itch-gut-letter.
 //
@@ -323,15 +324,16 @@ function BuyBox() {
 
 /* ---------- S08 ingredients ---------- */
 
-const INGREDIENTS: { name: string; dose: string; icon: string; lines: string[] }[] = [
-  { name: "5 named strains", dose: "5bn CFU", icon: "/lp/bact-red.png", lines: ["1 billion each of 5 strains, every day", "Rebalances the gut, where the itch starts", "Helps calm the immune response behind it"] },
-  { name: "L. plantarum", dose: "1bn CFU", icon: "/lp/bact-green.png", lines: ["One of the most studied strains for dogs' guts."] },
-  { name: "L. rhamnosus", dose: "1bn CFU", icon: "/lp/bact-blue.png", lines: ["Helps keep the gut lining and the immune system in balance."] },
-  { name: "B. lactis", dose: "1bn CFU", icon: "/lp/bact-purple.png", lines: ["A Bifidobacterium that supports regular, firm stools."] },
+// Strain cards carry the site rebuild's live petri dishes (components/visuals/PetriDish) in place of the old icons.
+const INGREDIENTS: { name: string; dose: string; icon?: string; sp?: Species | "all"; lines: string[] }[] = [
+  { name: "5 named strains", dose: "5bn CFU", sp: "all", lines: ["1 billion each of 5 strains, every day", "Rebalances the gut, where the itch starts", "Helps calm the immune response behind it"] },
+  { name: "L. plantarum", dose: "1bn CFU", sp: "plantarum", lines: ["One of the most studied strains for dogs' guts."] },
+  { name: "L. rhamnosus", dose: "1bn CFU", sp: "rhamnosus", lines: ["Helps keep the gut lining and the immune system in balance."] },
+  { name: "B. lactis", dose: "1bn CFU", sp: "lactis", lines: ["A Bifidobacterium that supports regular, firm stools."] },
   { name: "Inulin (chicory root)", dose: "250mg", icon: "/lp/inulin.png", lines: ["A prebiotic fibre that feeds the good bacteria."] },
   { name: "Enzyme complex", dose: "150mg", icon: "/lp/capsule-cutout.png", lines: ["Amylase, bromelain, protease and more, to help break down food."] },
-  { name: "L. acidophilus", dose: "1bn CFU", icon: "/lp/bact-pink.png", lines: ["A gut-friendly Lactobacillus that helps keep the bad bacteria in check."] },
-  { name: "L. brevis", dose: "1bn CFU", icon: "/lp/bact-green.png", lines: ["Rounds out the five, for a broader spread of good bacteria."] },
+  { name: "L. acidophilus", dose: "1bn CFU", sp: "acidophilus", lines: ["A gut-friendly Lactobacillus that helps keep the bad bacteria in check."] },
+  { name: "L. brevis", dose: "1bn CFU", sp: "brevis", lines: ["Rounds out the five, for a broader spread of good bacteria."] },
 ];
 
 function Ingredients() {
@@ -345,7 +347,7 @@ function Ingredients() {
         return (
           <div key={g.name} className="bg-white" style={{ marginTop: k ? 11 : 0, border: "2px solid rgba(40,44,95,.18)", borderRadius: 12, padding: 14 }}>
             <button onClick={() => setOpen(on ? null : k)} className="flex w-full items-center text-left" style={{ gap: 14, minHeight: 85 }}>
-              <img src={g.icon} alt="" aria-hidden className="shrink-0 object-contain" style={{ width: 85, height: 85 }} />
+              {g.sp ? <PetriDish species={g.sp} size={85} /> : <img src={g.icon} alt="" aria-hidden className="shrink-0 object-contain" style={{ width: 85, height: 85 }} />}
               <span className="flex-1" style={{ fontFamily: H, fontWeight: 500, fontSize: 17, lineHeight: "22px", color: NAVY }}>{g.name} · {g.dose}</span>
               <span aria-hidden className="flex shrink-0 items-center justify-center rounded-full" style={{ width: 26, height: 26, border: `2px solid ${NAVY}`, color: NAVY, fontSize: 18, lineHeight: 1 }}>{on ? "−" : "+"}</span>
             </button>
