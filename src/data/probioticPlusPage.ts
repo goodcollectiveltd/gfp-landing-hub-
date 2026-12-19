@@ -10,7 +10,7 @@ import type { LandingPage } from "@/types/page";
 //   - testimonials ............ testimonials/testimonials.md (IDs cited inline)
 //   - product facts ........... products/label-specs.md (CF99045)
 //   - compliance .............. compliance-and-claims.md (supports/helps, never treat/cure)
-//   - copy method ............. mentors/nick-theriot.md (create emotion, guilt+relief stack)
+//   - copy method ............. mentors/nick-theriot-ad-craft-reference.md (create emotion, guilt+relief stack)
 // Pricing/variants pulled live from Shopify 10 Jul 2026:
 //   variant 57197308674392 (1 tub £44.99) · Subscribe & Save 30% first order
 //   (£31.49), 20% ongoing · selling plan 693194785112 = deliver every 90 days.

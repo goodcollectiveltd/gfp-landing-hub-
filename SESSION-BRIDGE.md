@@ -87,7 +87,7 @@ which symptom the paired ad leads on (congruence).
 ## Hard rules / GFP facts to carry over (ground everything in these)
 - **Compliance:** support/help, never treat/cure/prevent. (Will overrides on headlines — flag once, respect.)
   Compliant-verb copy elsewhere.
-- **Avatar "Sue"** (`company-context/customer-insights/personas.md`): 55-65+ woman, small much-loved dog,
+- **Avatar "Sue"** (`company-context/personas/sue-persona.md`): 55-65+ woman, small much-loved dog,
   vet-refugee, **distrusts hype/"actors"**, buys on founder-honesty + reviews; charity *seals* the sale (late,
   not opener). Market **sophistication stage 3-4** → lead with the moisture new-mechanism.
 - **Real offer/pricing** (`company-context/products/product-and-range-reference.md`): RRP **£44.99**;
@@ -104,7 +104,7 @@ which symptom the paired ad leads on (congruence).
   [[mobile-first-builds]].
 - **Tracking:** reuse `src/lib/tracking.ts`; new page must `initTracking()` + `track("ViewContent", …)` and
   route every CTA through `goToProduct(placement)` so clicks attribute.
-- Nick T frameworks live in `company-context/mentors/nick-theriot.md` (quick ref) +
+- Nick T frameworks live in `company-context/mentors/nick-theriot-ad-craft-reference.md` (quick ref) +
   `mentors/nick-theriot-course-notes/` (deep: awareness + sophistication stages in `advanced-marketing-fundamentals/`).
 
 ## Gotchas

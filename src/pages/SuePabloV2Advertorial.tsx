@@ -8,7 +8,7 @@ import { initTracking, track, withAttribution } from "@/lib/tracking";
 //   screen 2  why that matters, one symptom beat (Pablo's paw/ear photos)
 //   screen 3  what she switched to, label vs label, first CTA
 //   then      Pablo's real result, 3 verbatim reviews, offer, 3-question FAQ (Kishan sits with the switch)
-// Facts: Sue + Pablo are a real customer case study (story confirmed by Will 8 Oct 2026, cards/proof.md:
+// Facts: Sue + Pablo are a real customer case study (story confirmed by Will 8 Oct 2026, cards/proof-card.md:
 // ~18 months on other solutions incl. vets, injections, hypoallergenic food; changes started at 6 weeks,
 // transformed by 12 weeks). Rival label = image-bank chew-label-composition.png (2bn CFU per 2 chews,
 // Composition starts potato starch, glycerine; 3 strains in Additives; no enzymes). Ours = CF99045 label.

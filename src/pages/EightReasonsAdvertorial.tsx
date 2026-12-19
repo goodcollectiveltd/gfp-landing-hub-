@@ -7,7 +7,7 @@ import { initTracking, track, withAttribution } from "@/lib/tracking";
 //  - Agitating opening that names the failed-med carousel and lifts the guilt.
 //  - The 8 reasons are DISTINCT persuasive moves, not eight benefits in a row:
 //    agitate the current solution → new mechanism → proof (3 sliders) → authority →
-//    ease/objection → risk reversal. (listicles.md: back half = the conversion stack.)
+//    ease/objection → risk reversal. (listicle-page-swipe.md: back half = the conversion stack.)
 //  - Mechanism leads on MOISTURE (self-verifying: an owner can feel a chew is moist,
 //    whereas "baked" is an unverifiable claim); heat is the backup point.
 //  - Charity is a late "bonus" block (personas.md: it's Sue's closer, not an opener).
@@ -151,7 +151,7 @@ function withBold(text: string, phrase?: string) {
 // (the 3 before/after sliders, our click-magnets) → authority → ease/objection →
 // risk reversal. Charity moved OUT of the list to a late "bonus" (Sue = closer,
 // per personas.md), and a real "what to expect" timeline + honest-urgency offer
-// added below. Grounded in personas.md, listicles.md, product-and-range-reference.md.
+// added below. Grounded in personas.md, listicle-page-swipe.md, product-and-range-reference.md.
 const REASONS: Reason[] = [
   {
     n: 1, title: "Most probiotic chews are dead before your dog even gets one (here's how you can tell)", bold: "Dead in the tub before your dog gets one.", proof: "“I had my boy on the baked chews before these. These are another level completely, what a difference they've made.” · Tanya S.",

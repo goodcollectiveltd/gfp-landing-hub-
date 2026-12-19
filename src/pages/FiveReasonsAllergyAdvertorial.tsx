@@ -10,7 +10,7 @@ import { initTracking, track, withAttribution } from "@/lib/tracking";
 //   FAQ → sticky CTA.
 // Layout/sequence only is borrowed; ALL copy, proof, specs and claims are GFP's own.
 //
-// Copy = Nick Theriot craft (copywriting.md): open on the failed solutions + emotion,
+// Copy = Nick Theriot craft (nick-theriot-weekly-calls-copywriting.md): open on the failed solutions + emotion,
 // each line earns the next, desired-state specifics over broad claims, cut the fat.
 // Urgency is REAL only (no fabricated countdown - Nick: fake timers destroy trust; also
 // brand-voice.md). No em dashes anywhere (comms-writing-style). Grounded in

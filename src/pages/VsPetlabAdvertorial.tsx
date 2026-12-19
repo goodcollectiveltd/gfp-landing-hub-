@@ -119,7 +119,7 @@ const INSIDE = [
     rest: "Natural flavouring and two flow agents (magnesium stearate and silicon dioxide). No glycerine, starch or flour." },
 ];
 
-// Verbatim, shortened (cards/proof.md allows trimming, never adding). T15 Katie Swales, T39 Chris B.
+// Verbatim, shortened (cards/proof-card.md allows trimming, never adding). T15 Katie Swales, T39 Chris B.
 const REVIEWS = [
   { name: "Katie S.", dog: "Shih Tzu", img: "/lp/review-sherry.jpeg",
     quote: "My dog was on the baked chews… Been on these for about 2 and a half weeks and saw a massive difference already… her ears are practically clean and no itching at all" },

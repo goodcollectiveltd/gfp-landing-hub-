@@ -6,7 +6,7 @@ import { initTracking, track, withAttribution } from "@/lib/tracking";
 // probiotics are live bacteria... brands bake them"). Founder voice, Will Rushmere. Same bones and length as
 // /p/pablo-v2:
 //   screen 1  continue the ad's sentence: probiotics are alive, so why are most of them baked
-//   screen 2  heat kills the bacteria (claim on file, cards/ad-craft.md: baked, up to 90%), the moist chew
+//   screen 2  heat kills the bacteria (claim on file, cards/ad-craft-card.md: baked, up to 90%), the moist chew
 //   screen 3  ours is never heat-processed, so it arrives alive; Kishan; us-vs-them; first CTA
 //   segment 2 not full of filler: the real rival label, pure powder
 //   then      20,000+ switched, 2 verbatim reviews (T15, T39), offer, one-line sign-off, FAQ
@@ -112,7 +112,7 @@ const VS_ROWS: VsRow[] = [
     why: "On average a serving of ours costs 54% less than a typical probiotic chew. Stronger, and cheaper, because you're not paying for filler." },
 ];
 
-// Verbatim (cards/proof.md: shortening is fine, never add words). T15 Katie Swales, T39 Chris B.
+// Verbatim (cards/proof-card.md: shortening is fine, never add words). T15 Katie Swales, T39 Chris B.
 const REVIEWS: { quote: string; name: string; dog?: string; img?: string }[] = [
   {
     quote: "My dog was on the baked chews but saw the advert saying none baked chews are better. She was still having itchy ears on the baked chews. Been on these for about 2 and a half weeks and saw a massive difference already… her ears are practically clean and no itching at all",

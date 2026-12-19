@@ -33,7 +33,7 @@ Building a new page? Do these in order. Each links to a section.
 The fastest way to an off-brand page is starting from a blank prompt. Both the research and our own rules say the same thing: **specific brief in, converting page out; vague brief in, generic page out.**
 
 **Load the brand brain first.** Per `company-context/CLAUDE.md`, before writing any landing-page copy:
-- Read `customer-insights/personas.md` - almost every GFP page speaks to **"Sue"**. Lead with the visible symptom (paw licking / itchy skin / gunky ears), not "gut health".
+- Read `personas/sue-persona.md` - almost every GFP page speaks to **"Sue"**. Lead with the visible symptom (paw licking / itchy skin / gunky ears), not "gut health".
 - Read the matching guide in `company-context/guides/` (writing-copy, ad-concepts).
 - Pull real proof from the banks: `testimonials/`, `messaging-bank.md`, `image-bank/`, `products/`. **Never fabricate a testimonial, stat, before/after or price. That is the one hard line.**
 - Skim `compliance-and-claims.md` - it is a risk radar, not a gate. Write the strong version, flag known ad-policy risk in one line, leave the copy for Will to approve.
@@ -50,7 +50,7 @@ The fastest way to an off-brand page is starting from a blank prompt. Both the r
 ## 2. The brand system (how we keep it on-brand)
 
 ### The tokens (canonical for landing pages)
-These are the exact constants both live pages use. Brand red matches the official swatch in `company-context/visual-identity.md`; the navy and cream are the tuned landing-page variants (see the drift note below).
+These are the exact constants both live pages use. Brand red matches the official swatch in `company-context/brand-assets/visual-identity.md`; the navy and cream are the tuned landing-page variants (see the drift note below).
 
 | Token | Hex | Use |
 |---|---|---|
@@ -76,7 +76,7 @@ The strongest finding across every external source (OpenDesign, Anthropic, MindS
 
 > **Known debt to fix (do this next time you touch both pages):** right now each page **re-declares** `ORANGE/NAVY/INK/...` as local `const`s at the top of the file. That is duplication and it *will* drift. Extract them once into `src/lib/brand.ts` (tokens) and lift the shared pieces (`Cta`, `Stars`, `BeforeAfter`, `Accordion`, `Check`) into `src/components/advertorial/`. Then every new page imports one source of truth. This is the highest-leverage on-brand improvement available.
 
-> **Swatch drift to reconcile:** `visual-identity.md`'s official swatch lists navy `#282C5F` and cream `#F3EDE5`; the pages use `#16223C` / `#FBF6F1`. Both live pages agree with each other, so they are internally consistent, but they are a tuned variant of the official swatch. Pick one canonical set (page variant or swatch) and put it in `brand.ts`. Do not add a third.
+> **Swatch drift to reconcile:** `brand-assets/visual-identity.md`'s official swatch lists navy `#282C5F` and cream `#F3EDE5`; the pages use `#16223C` / `#FBF6F1`. Both live pages agree with each other, so they are internally consistent, but they are a tuned variant of the official swatch. Pick one canonical set (page variant or swatch) and put it in `brand.ts`. Do not add a third.
 
 ---
 
@@ -126,7 +126,7 @@ Our proven advertorial-listicle blueprint, mobile-first, top to bottom. It match
 
 ## 5. Copy rules (Nick Theriot + GFP compliance)
 
-Grounded in `company-context/mentors/theriot-fb-ad-copy-sop.md` and `weekly-calls-highlights/copywriting.md`. The advertorial is the deliberate long-form exception to the 125-char ad rule.
+Grounded in `company-context/mentors/nick-theriot-facebook-ad-copy-rules.md` and `weekly-calls-highlights/nick-theriot-weekly-calls-copywriting.md`. The advertorial is the deliberate long-form exception to the 125-char ad rule.
 
 - **Open on emotion + failed solutions.** Lead with where Sue is: "You've tried the creams. The drops. Maybe the steroids from the vet." Then the curiosity turn (the gut mechanism). Do **not** open on a feature dump.
 - **Cut the fat.** Read it aloud; every word earns its place. Short sentences. Mobile hates long paragraphs.
@@ -218,6 +218,6 @@ External research (Sept 2026) that informed this SOP:
 - YouTube walkthroughs reviewed: "Build High Converting Landing Pages With Claude" (Miguel Johnson), "I Used Claude Code to Build a Sales Page That Actually Converts", "How to Build Landing Pages With Claude Code (No Coding)".
 
 Internal references (the real source of truth):
-- `CLAUDE.md`, `company-context/` (personas, guides, banks, compliance, visual-identity, mentors/nick-theriot).
+- `CLAUDE.md`, `company-context/` (personas, guides, banks, compliance, visual-identity, mentors/nick-theriot-ad-craft-reference).
 - Proven pages: `src/pages/EightReasonsAdvertorial.tsx`, `src/pages/FiveReasonsAllergyAdvertorial.tsx`.
 - `src/lib/tracking.ts` (the tracking + attribution the whole hub shares).
