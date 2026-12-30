@@ -242,7 +242,7 @@ const TIMELINE: [string, string, string][] = [
 
 const FAQS: [string, string][] = [
   ["What's in it, and what's not?", "5 clinically-backed live strains, a chicory-root prebiotic and a 6-enzyme digestive complex. That's it. No glycerine, no starch fillers, no grains, no artificial flavours or colours, in a vegan capsule made in the UK to GMP standards."],
-  ["Will this actually help my dog's itching, paw licking or ear issues?", "These symptoms are usually driven by the gut, which is why creams and drops keep failing. Because the powder is cold-processed (not baked like chews), the live cultures stay effective and work on digestion, yeast balance and skin. It won't suit every case, but the 90-day guarantee means you find out risk-free."],
+  ["Will this actually help my dog's itching, paw licking or ear issues?", "These symptoms are usually driven by the gut, which is why creams and drops keep failing. Because the powder is cold-processed (not baked like chews), the live cultures stay effective and work on digestion, yeast balance and skin. It won't suit every dog. That's why your first order has a 90-day money-back guarantee."],
   ["How long does it take to see results?", "Most owners notice changes in 3 to 6 weeks. Digestion improves first, then calmer skin, less paw licking and fewer flare-ups. Give it a good 90 days."],
   ["How do I give it to a fussy dog?", "Don't swallow it whole. Twist one capsule open and sprinkle the powder over your dog's food. No pill pockets, no fighting."],
   ["Is it suitable for all breeds and sizes?", "Yes, safe for small, medium, large and giant breeds. Follow the weight-based dosage on the product page (one capsule per 25kg)."],

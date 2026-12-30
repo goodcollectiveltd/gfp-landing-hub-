@@ -161,7 +161,7 @@ const TIMELINE: { day: string; tag: string; body: string; note: string }[] = [
 ];
 
 const FAQS: [string, string][] = [
-  ["Will this actually help my dog's itching, paw licking or ear issues?", "These symptoms are usually driven by the gut, which is why creams and drops keep failing. They never touch the cause. Because the capsule is cold-processed (not baked like chews), the live cultures stay effective and work on digestion, yeast balance and skin. It won't suit every case, but for a lot of dogs it's the missing piece, and the 90-day guarantee means you find out risk-free."],
+  ["Will this actually help my dog's itching, paw licking or ear issues?", "These symptoms are usually driven by the gut, which is why creams and drops keep failing. They never touch the cause. Because the capsule is cold-processed (not baked like chews), the live cultures stay effective and work on digestion, yeast balance and skin. It won't suit every case, but for a lot of dogs it's the missing piece. If it doesn't help yours, your first order is covered by our 90-day money-back guarantee."],
   ["How long does it take to see results?", "Most owners notice changes in 3 to 6 weeks. Digestion improves first, then calmer skin, less paw licking and fewer flare-ups. Give it a good 90 days for the full effect."],
   ["Are the ingredients natural and safe?", "Yes. 100% natural, grain-free, gentle and vet co-developed. No fillers, no artificial flavourings, no unnecessary additives, in a vegan capsule shell made in the UK to GMP standards."],
   ["How do I give it to a fussy dog?", "Don't swallow it whole. Twist one capsule open and sprinkle the powder over your dog's food. No pill pockets, no fighting."],

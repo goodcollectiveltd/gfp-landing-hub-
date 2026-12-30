@@ -218,7 +218,7 @@ const REVIEWS = [
 ];
 
 const FAQS = [
-  ["Will this actually help my dog's itching, paw licking or tummy issues?", "These symptoms are often driven by the gut, which is why creams and drops keep failing, they never touch the cause. Because the capsule is cold-processed (not baked like chews), the live cultures stay effective and work on digestion, yeast balance and skin health. It's not a magic cure and won't suit every case, but for a lot of dogs it's the missing piece, and the 90-day guarantee means you find out risk-free."],
+  ["Will this actually help my dog's itching, paw licking or tummy issues?", "These symptoms are often driven by the gut, which is why creams and drops keep failing, they never touch the cause. Because the capsule is cold-processed (not baked like chews), the live cultures stay effective and work on digestion, yeast balance and skin health. It's not a magic cure and won't suit every case, but for a lot of dogs it's the missing piece. If it doesn't help yours, your first order is covered by our 90-day money-back guarantee."],
   ["How long does it take to see results?", "Most owners notice changes in 3–6 weeks. Digestion usually improves first, followed by calmer skin, less paw licking and fewer flare-ups over the following weeks. Give it a good 90 days."],
   ["Are the ingredients natural and safe?", "Yes, 100% natural, grain-free, gentle and vet co-developed. No fillers, no artificial flavourings, no unnecessary additives, in a vegan capsule shell made in the UK to GMP standards."],
   ["Does it contain any chicken?", "No, we use a meat-free natural chicken flavouring, so dogs love the taste without any risk to chicken-sensitive dogs."],

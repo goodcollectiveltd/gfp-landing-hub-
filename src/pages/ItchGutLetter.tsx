@@ -303,7 +303,7 @@ function BuyBox() {
       <div className="text-center" style={{ marginTop: 28, border: `2px solid ${NAVY}`, borderRadius: 8, padding: "14px 16px 16px" }}>
         <p style={{ fontFamily: H, fontWeight: 700, fontSize: 15, lineHeight: "19px", color: NAVY }}>If it doesn't help, you don't pay.</p>
         <p style={{ marginTop: 8, fontFamily: H, fontWeight: 500, fontSize: 12, lineHeight: "17px", color: NAVY }}>
-          Your first order comes with our <b style={{ fontWeight: 700 }}>90-day money-back guarantee.</b> Give it a proper go; we'll stand behind it.
+          That's our <b style={{ fontWeight: 700 }}>90-day money-back guarantee.</b> Give it a proper go. We'll stand behind it.
         </p>
         <div className="flex items-center justify-between text-left" style={{ marginTop: 14, borderTop: `1px solid ${HAIR}`, borderBottom: `1px solid ${HAIR}`, padding: "12px 4px" }}>
           <ul>
@@ -316,7 +316,7 @@ function BuyBox() {
             <path d="M17 2v33.5M4 17h26" stroke={NAVY} strokeWidth="2.4" />
           </svg>
         </div>
-        <p style={{ marginTop: 12, fontFamily: H, fontWeight: 600, fontSize: 12, lineHeight: "17px", color: NAVY }}>Try it for 90 days. If you don't see a difference,<br />we'll refund your first order.</p>
+        <p style={{ marginTop: 12, fontFamily: H, fontWeight: 600, fontSize: 12, lineHeight: "17px", color: NAVY }}>Try it for 90 days. If you don't see a difference,<br />we'll refund you.</p>
         <p className="flex items-center justify-center" style={{ marginTop: 12, gap: 8, fontFamily: H, fontWeight: 500, fontSize: 12, color: NAVY }}>
           <span className="flex">
             {["/lp/review-caroline.jpg", "/lp/review-chris-b.jpeg", "/lp/review-elaine.jpeg"].map((s, k) => (
@@ -442,7 +442,7 @@ const FAQS: [string, string][] = [
   ["My dog's already on Apoquel. Why add this?", "Keep the Apoquel going and add a capsule a day. Apoquel turns the itch down; 5 Strain Probiotic+ works on the gut underneath. Give it 4 to 8 weeks, then talk to your vet about the dose. No sudden switch."],
   ["They've itched for years. Have we left it too late?", "No. Plenty of our customers' dogs had itched for years before they started. Skin, paws and ears usually settle in 4 to 8 weeks; judge it over 90 days."],
   ["Is it OK with my dog's other medicines?", "Yes. It's a daily probiotic, not a drug, and it's fine alongside your vet's treatment. If your dog has a medical condition, check with your vet."],
-  ["Will my fussy dog eat it?", "It's a meat-free powder you sprinkle over food, so most dogs don't notice it. If yours won't eat it, tell us: our guarantee covers that."],
+  ["Will my fussy dog eat it?", "It's a meat-free powder you sprinkle over food, so most dogs don't notice it. If yours won't eat it, tell us and we'll refund your first order."],
   ["How many capsules does my dog need?", "Up to 25kg, 1 a day. 26 to 40kg, 2. Over 40kg, 3. Twist it open and sprinkle it over a meal. Start on half for the first 5 to 7 days."],
   ["Can I pause or cancel the subscription?", "Yes, any time, from your account or by emailing us. No fees, no fuss."],
 ];
@@ -711,7 +711,7 @@ export default function ItchGutLetter() {
           </div>
         ))}
         <p className="text-center" style={{ marginTop: 22, padding: `0 ${GUT + 14}px`, fontFamily: B, fontSize: 16, lineHeight: "22px", color: NAVY }}>
-          Try it for <b style={{ color: RED }}>90 days.</b> If you don't see a difference, we'll refund your first order.
+          Try it for <b style={{ color: RED }}>90 days.</b> If you don't see a difference, we'll refund you.
         </p>
       </section>
 
@@ -738,7 +738,7 @@ export default function ItchGutLetter() {
             ["WEEK 1", "The capsule goes in. The gut starts to shift.", "Twist it open over dinner; most dogs don't notice it's there. Start on half a dose for 5 to 7 days while the gut adjusts. Nothing to see on the skin yet: the work is happening in the gut."],
             ["WEEKS 2 TO 3", "The tummy settles first.", "Firmer poos, less scooting, less grass eating. Owners often notice this before anything else, and it's the first sign the gut is coming back into balance."],
             ["WEEKS 4 TO 8", "Skin, paws and ears calm.", "The scratching eases and the night-time licking slows. Red patches calm and ears stay cleaner for longer. This is when most owners tell us they've seen a real change."],
-            ["WEEK 8+", "Keep going. Judge it over 90 days.", "Some dogs take a little longer, so give it the full 90 days. If you don't see a difference by then, we'll refund your first order."],
+            ["WEEK 8+", "Keep going. Judge it over 90 days.", "Some dogs take a little longer, so give it the full 90 days. If there's still no difference, we'll refund you."],
           ].map(([w, h, t], k) => (
             <div key={w} className="relative" style={{ padding: "0 0 26px 22px", marginTop: k ? 26 : 0, borderBottom: k < 3 ? `1px solid ${HAIR}` : undefined }}>
               <span aria-hidden className="absolute rounded-full" style={{ left: -8, top: 4, width: 14, height: 14, background: RED, border: "3px solid #F2F4F8" }} />

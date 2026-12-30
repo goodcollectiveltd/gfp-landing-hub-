@@ -213,7 +213,7 @@ const BOX_REVIEWS = [
 ];
 const ACCORDION: [string, string, string][] = [
   ["🌿", "Ingredients", "5 strains and 5 billion CFU per capsule: Lactobacillus and Bifidobacterium strains, with inulin (chicory root) to feed them and natural digestive enzymes. Meat-free flavour, no grains, starch or glycerine. Made in the UK, in a factory that makes supplements for people."],
-  ["🛡️", "Our 90-Day Promise", "Your first order comes with a 90-day money-back guarantee. If you don't see a difference, email support@goodforpets.co and we'll refund it. Later orders get free 30-day returns on unopened tubs."],
+  ["🛡️", "Our 90-Day Promise", "You get a 90-day money-back guarantee. If you don't see a difference, email support@goodforpets.co and we'll refund you."],
   ["📦", "Delivery Info", "We deliver across the UK, Northern Ireland included, by Royal Mail Tracked 48, usually in 2 to 3 working days. Subscriptions ship free; one-off orders are £3.25."],
 ];
 
@@ -634,8 +634,8 @@ export default function SevenReasonsItchAdvertorial() {
       <Reason img="r7-beagle.jpg" alt="A customer's beagle relaxing beside a tub of 5 Strain Probiotic+" aspect={0.9}>
         <RH>7. Try It for 90 Days or Get Your Money Back</RH>
         <P>An itchy dog is hard work, and you've been let down before. We're confident 5 Strain Probiotic+ will help yours.</P>
-        <Em poppins>So your first order comes with a 90-day money-back guarantee.</Em>
-        <P>If you don't see a difference, email us and we'll refund your first order. No questions, no hoops.</P>
+        <Em poppins>That's why you get a 90-day money-back guarantee.</Em>
+        <P>If you don't see a difference, email us and we'll refund you. No questions, no hoops.</P>
         <HQ who="Dawn L." text="I use pro biotics for my dog after 2 years of vets not solving the problem and within weeks his skin totally cleared… it ain't no scam" />
         <div style={{ marginTop: 24 }}><Btn label="Try 5 Strain Probiotic+ risk-free" where="reason7-cta" size={16} /></div>
       </Reason>

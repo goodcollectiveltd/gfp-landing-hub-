@@ -130,7 +130,7 @@ const REVIEWS = [
 const FAQS: [string, string][] = [
   ["How was this compared?", "From each brand's own UK label and website. Both are compared on the daily dose each brand recommends for a 20kg dog, at ongoing subscription prices. Prices change, so check before you buy."],
   ["Can a dog switch straight from chews?", "Yes. Give half a capsule's worth for the first 5 to 7 days, then the full amount. Twist the capsule open and sprinkle it over dinner."],
-  ["How long until a difference shows?", "Skin, paws and ears usually take 4 to 8 weeks, and some dogs 12 to 14. That's why there are 90 days to judge it, with a full refund if it doesn't help."],
+  ["How long until a difference shows?", "Skin, paws and ears usually take 4 to 8 weeks, and some dogs 12 to 14. That's why you get 90 days to judge it. If it doesn't help, we'll refund your first order in full."],
 ];
 
 export default function VsPetlabAdvertorial() {

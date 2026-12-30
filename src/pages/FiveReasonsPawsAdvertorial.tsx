@@ -186,7 +186,7 @@ const REVIEWS = [
 
 // Reconstructed on-brand (live Replo FAQ answers render on click and did not machine-extract).
 const FAQS: [string, string][] = [
-  ["Will this actually help my dog’s itching, paw licking or tummy issues?", "Itching, paw licking and tummy trouble are usually driven by the gut, which is why creams and drops keep failing. The 5 Strain Probiotic+ works on digestion, yeast balance and the immune system from the inside. It won't suit every single dog, but the 90-day money-back guarantee means you find out risk-free."],
+  ["Will this actually help my dog’s itching, paw licking or tummy issues?", "Itching, paw licking and tummy trouble are usually driven by the gut, which is why creams and drops keep failing. The 5 Strain Probiotic+ works on digestion, yeast balance and the immune system from the inside. It won't suit every dog. That's why your first order has a 90-day money-back guarantee."],
   ["How long does it take to see results?", "Most owners notice a change in 3 to 6 weeks. Digestion tends to settle first, then calmer skin, less paw licking and fewer flare-ups. Give it a good 90 days for the full reset."],
   ["Are the ingredients natural and safe?", "Yes. It's made in the same UK factory as human supplements, with only the purest active ingredients. No chemicals, no grains, no meats, no unhealthy fillers and non-GMO."],
   ["Does it contain any chicken?", "No. There is no chicken and no meat of any kind, so it's suitable for dogs with chicken or protein sensitivities."],
